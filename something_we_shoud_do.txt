@@ -1,0 +1,7 @@
+pip install fastapi uvicorn mysql-connector-python python-dotenv
+
+uvicorn storage.planetscale:app --reload
+
+python -m http.server 5500
+
+source venv/bin/activate

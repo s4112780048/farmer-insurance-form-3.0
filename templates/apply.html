@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>農業保險申請表</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/apply.css') }}">
+</head>
+
+<body>
+  <div class="container">
+    <h1>農業保險申請表</h1>
+
+    <!-- wallet -->
+    <div class="wallet-box">
+      <button
+        type="button"
+        id="connect-wallet-btn"
+        class="wallet-btn"
+      >
+        連接 MetaMask 錢包（選填）
+      </button>
+
+      <small>
+        當前錢包地址：
+        <span id="wallet-address">尚未連接</span>
+      </small>
+    </div>
+
+    <form id="apply-form">
+      <input
+        type="hidden"
+        name="walletAddress"
+        id="walletAddress"
+      />
+
+      <label for="name">
+        農民姓名（必填）
+      </label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="national_id">
+        身分證字號（必填）
+      </label>
+      <input type="text" id="national_id" name="national_id" required />
+
+      <label for="phone">
+        聯絡電話（必填）
+      </label>
+      <input type="tel" id="phone" name="phone" required />
+
+      <label for="location">耕作地點（必填）</label>
+      <select id="location" name="location" required>
+      <option value="">請選擇</option>
+      <option value="台南">台南</option>
+      <option value="高雄">高雄</option>
+      <option value="屏東">屏東</option>
+      </select>
+
+      <label for="crop">
+        作物種類（必填）
+      </label>
+      <select id="crop" name="crop" required>
+        <option value="">請選擇</option>
+        <option value="芒果">芒果</option>
+      </select>
+
+      <label for="insurance_type">保險種類</label>
+      <select id="insurance_type" name="insurance_type" required>
+      <option value="">請選擇</option>
+      <option value="溫度保險">溫度保險</option>
+      <option value="雨量保險">雨量保險</option>
+      </select>
+
+
+      <label>保險期間</label>
+      <div class="date-range">
+      <input type="date" id="insurance_start" name="insurance_start" required>
+      <span class="date-separator">到</span>
+      <input type="date" id="insurance_end" name="insurance_end" required>
+      </div>
+
+      <label for="more_information">
+        備註
+      </label>
+      <textarea
+        id="more_information"
+        name="more_information"
+        rows="3"
+      ></textarea>
+
+      <p class="hint">
+        ※ 提交後資料將送交承辦單位處理。
+      </p>
+
+      <button type="submit" class="submit-btn">
+        送出申請
+      </button>
+    </form>
+
+  </div>
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/wallet.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

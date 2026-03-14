@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <title>FarmGuard Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+  <div class="login-title">
+    登入 FarmGuard
+  </div>
+
+  <div class="login-subtitle">
+    使用 Google 帳號登入即可投保
+  </div>
+
+  <!-- Google Login -->
+  <button id="google-login-btn" class="google-btn">
+
+    <img class="google-icon"
+    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
+
+    使用 Google 登入
+
+  </button>
+
+  <a class="back-home" href="/">
+    ← 返回首頁
+  </a>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+</html>

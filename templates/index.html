@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>FarmGuard 農業保險平台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <div class="nav-left">
+      <a href="/">
+        <img
+          src="{{ url_for('static', filename='img/farmguard-logo.png') }}"
+          alt="FarmGuard Logo"
+          class="logo-img"
+        />
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="#about">About us</a>
+      <a href="#work">Work with us</a>
+      <a href="#contact">Contact us</a>
+    </nav>
+
+    <!-- CTA -->
+    <div class="nav-cta">
+
+      {% if session.user %}
+
+        <!-- user profile -->
+        <a href="/success_login" class="user-info">
+          <img src="{{ session.user.picture }}" class="user-avatar">
+          <span class="user-name">
+            {{ session.user.name }}
+          </span>
+        </a>
+
+        <!-- dashboard -->
+        <a href="/success_login">
+          <button class="btn-outline">我的保單</button>
+        </a>
+
+        <!-- apply -->
+        <a href="/apply">
+          <button class="btn-purple">線上投保</button>
+        </a>
+
+        <!-- logout -->
+        <a href="/logout">
+          <button class="btn-outline">Logout</button>
+        </a>
+
+      {% else %}
+
+        <a href="/login">
+          <button class="btn-outline">Login</button>
+        </a>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+</header>
+
+
+<main>
+
+  <!-- HERO -->
+  <section id="about" class="hero">
+
+    <div class="hero-eyebrow">
+      農業保險，為在地農民設計
+    </div>
+
+    <h1 class="hero-title">
+      讓農業保險更<span>公平</span>、更<span>好申請</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      FarmGuard 是一個專門協助農民與承辦單位管理保單資料的線上平台。
+      讓投保流程更透明、理賠更有依據，也為未來鏈上保險打好資料基礎。
+    </p>
+
+    <div class="hero-actions">
+
+      {% if session.user %}
+
+      <a href="/success_login">
+        <button class="btn-primary">
+          查看我的保單
+        </button>
+      </a>
+
+      <a href="/apply">
+        <button class="btn-outline">
+          新增投保
+        </button>
+      </a>
+
+      {% else %}
+
+      <a href="/login">
+        <button class="btn-primary">
+          登入後填寫保單申請
+        </button>
+      </a>
+
+      {% endif %}
+
+      <a href="#work">
+        <button class="btn-outline">
+          了解合作方式
+        </button>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FEATURES -->
+  <section id="work" class="grid-section">
+
+    <div class="grid">
+
+      <article class="card card-blue">
+
+        <div class="card-header">
+          <div class="card-icon-circle icon-blue">🤝</div>
+          <div class="card-title">Partner & Build</div>
+        </div>
+
+        <div class="card-body">
+          與地方政府、農會或保險公司合作，
+          快速建立符合在地需求的農業保險方案。
+        </div>
+
+        <div class="card-footer">
+          規劃保單流程 ↗
+        </div>
+
+      </article>
+
+
+      <article class="card card-yellow">
+
+        <div class="card-header">
+          <div class="card-icon-circle icon-yellow">💰</div>
+          <div class="card-title">Invest</div>
+        </div>
+
+        <div class="card-body">
+          為創新型農業保險提供資金管道，
+          打造透明理賠機制。
+        </div>
+
+        <div class="card-footer">
+          了解資金合作模式 ↗
+        </div>
+
+      </article>
+
+
+      <article class="card card-purple">
+
+        <div class="card-header">
+          <div class="card-icon-circle icon-purple">👥</div>
+          <div class="card-title">Join</div>
+        </div>
+
+        <div class="card-body">
+          成為 FarmGuard 生態系的一份子，
+          推動農民教育與數位化服務。
+        </div>
+
+        <div class="card-footer">
+          加入合作網絡 ↗
+        </div>
+
+      </article>
+
+
+      <article class="card card-green">
+
+        <div class="card-header">
+          <div class="card-icon-circle icon-green">🛒</div>
+          <div class="card-title">Buy</div>
+        </div>
+
+        <div class="card-body">
+          農民只需線上填寫保單資料，
+          不再需要紙本。
+        </div>
+
+        <div class="card-footer">
+          開始線上投保 ↗
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer id="contact">
+
+  <div class="footer-inner">
+    <p>© 2025 FarmGuard 農業保險平台</p>
+  </div>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
