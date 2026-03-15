@@ -5,7 +5,6 @@
   <title>農業保險申請表</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- CSS -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/apply.css') }}">
 </head>
 
@@ -13,7 +12,6 @@
   <div class="container">
     <h1>農業保險申請表</h1>
 
-    <!-- wallet -->
     <div class="wallet-box">
       <button
         type="button"
@@ -29,7 +27,7 @@
       </small>
     </div>
 
-    <form id="apply-form">
+    <form id="apply-form" action="/checkout" method="POST">
       <input
         type="hidden"
         name="walletAddress"
@@ -53,10 +51,10 @@
 
       <label for="location">耕作地點（必填）</label>
       <select id="location" name="location" required>
-      <option value="">請選擇</option>
-      <option value="台南">台南</option>
-      <option value="高雄">高雄</option>
-      <option value="屏東">屏東</option>
+        <option value="">請選擇</option>
+        <option value="台南">台南</option>
+        <option value="高雄">高雄</option>
+        <option value="屏東">屏東</option>
       </select>
 
       <label for="crop">
@@ -69,17 +67,16 @@
 
       <label for="insurance_type">保險種類</label>
       <select id="insurance_type" name="insurance_type" required>
-      <option value="">請選擇</option>
-      <option value="溫度保險">溫度保險</option>
-      <option value="雨量保險">雨量保險</option>
+        <option value="">請選擇</option>
+        <option value="溫度保險">溫度保險</option>
+        <option value="雨量保險">雨量保險</option>
       </select>
-
 
       <label>保險期間</label>
       <div class="date-range">
-      <input type="date" id="insurance_start" name="insurance_start" required>
-      <span class="date-separator">到</span>
-      <input type="date" id="insurance_end" name="insurance_end" required>
+        <input type="date" id="insurance_start" name="insurance_start" required>
+        <span class="date-separator">到</span>
+        <input type="date" id="insurance_end" name="insurance_end" required>
       </div>
 
       <label for="more_information">
@@ -92,17 +89,15 @@
       ></textarea>
 
       <p class="hint">
-        ※ 提交後資料將送交承辦單位處理。
+        ※ 提交後將進入結帳頁面，需支付 200 元保費。
       </p>
 
       <button type="submit" class="submit-btn">
         送出申請
       </button>
     </form>
-
   </div>
 
-  <!-- JS -->
   <script src="{{ url_for('static', filename='js/wallet.js') }}"></script>
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>

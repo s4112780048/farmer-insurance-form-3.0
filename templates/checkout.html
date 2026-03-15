@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>結帳頁面</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="checkout-card">
+            <h1>申請表已完成</h1>
+            <p class="subtitle">請確認本次申請的付款資訊</p>
+
+            <div class="price-box">
+                <p class="price-label">應付金額</p>
+                <p class="price-value">NT$ {{ fee }}</p>
+            </div>
+
+            <div class="summary-box">
+                <h3>申請摘要</h3>
+                <p><strong>耕作地點：</strong>{{ form_data.get('location', '') }}</p>
+                <p><strong>作物種類：</strong>{{ form_data.get('crop', '') }}</p>
+                <p><strong>保險種類：</strong>{{ form_data.get('insurance_type', '') }}</p>
+                <p>
+                    <strong>保險期間：</strong>
+                    {{ form_data.get('insurance_start', '') }} 到 {{ form_data.get('insurance_end', '') }}
+                </p>
+            </div>
+
+            <form action="{{ url_for('pay') }}" method="POST">
+                <button type="submit" class="pay-btn">確認付款</button>
+            </form>
+
+            <a href="{{ url_for('apply') }}" class="back-link">返回修改申請資料</a>
+        </div>
+    </div>
+</body>
+</html>

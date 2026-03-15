@@ -1,17 +1,18 @@
 const form = document.getElementById("apply-form");
 
-form.addEventListener("submit", async function (e) {
-
-  e.preventDefault();
-
+form.addEventListener("submit", function (e) {
   const user_id = localStorage.getItem("user_id");
 
-  // 沒登入不能送
   if (!user_id) {
+    e.preventDefault();
     alert("請先登入");
     window.location.href = "/login";
     return;
   }
+
+  // 不要 e.preventDefault()
+  // 讓表單正常 POST 到 /checkout
+});
 
   const data = {
     user_id: user_id,

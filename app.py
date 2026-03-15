@@ -192,6 +192,32 @@ def logout():
 
     return redirect(url_for("index"))
 
+@app.route("/checkout", methods=["POST"])
+def checkout():
+    form_data = request.form.to_dict()
+
+    # 先把申請資料暫存在 session，付款後再正式處理
+    session["application_form"] = form_data
+
+    fee = 200
+
+    return render_template("checkout.html", fee=fee, form_data=form_data)
+
+
+@app.route("/pay", methods=["POST"])
+def pay():
+    form_data = session.get("application_form")
+
+    if not form_data:
+        return redirect(url_for("apply"))
+
+    # 這裡之後可以接真正的資料庫寫入 / 金流
+    # 目前先模擬付款成功後直接完成申請
+
+    session.pop("application_form", None)
+
+    return redirect(url_for("success"))
+
 """
 Google OAuth 2.0 登入回傳東東：
 {
